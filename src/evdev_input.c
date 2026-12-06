@@ -1,6 +1,8 @@
 #ifdef __linux__
 
+#ifndef _POSIX_C_SOURCE
 #define _POSIX_C_SOURCE 200809L
+#endif
 
 #include "evdev_input.h"
 #include "vortex.h"
@@ -149,7 +151,7 @@ static void scan_dev_input(vortex_input_mgr_t *mgr) {
         if (strncmp(ent->d_name, "event", 5) != 0) {
             continue;
         }
-        char fullpath[256];
+        char fullpath[512];
         snprintf(fullpath, sizeof(fullpath), "/dev/input/%s", ent->d_name);
         try_add_device(mgr, fullpath);
     }
@@ -254,7 +256,7 @@ int vortex_input_list_devices(void) {
         if (strncmp(ent->d_name, "event", 5) != 0) {
             continue;
         }
-        char fullpath[256];
+        char fullpath[512];
         snprintf(fullpath, sizeof(fullpath), "/dev/input/%s", ent->d_name);
 
         int fd = open(fullpath, O_RDONLY | O_NONBLOCK);

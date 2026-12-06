@@ -1,5 +1,5 @@
 CC      ?= gcc
-CFLAGS  ?= -O2 -Wall -Wextra -Werror -std=c11 -Iinclude
+CFLAGS  ?= -O2 -Wall -Wextra -Werror -std=c11 -D_POSIX_C_SOURCE=200809L -Iinclude
 LDFLAGS ?= -lm
 
 PREFIX     ?= /usr/local

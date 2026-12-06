@@ -14,7 +14,7 @@ typedef enum {
 
 typedef struct {
     int fd;
-    char path[256];
+    char path[512];
     char name[256];
     uint8_t roles; /* Bitmask of vortex_dev_role_t */
     bool grabbed;
