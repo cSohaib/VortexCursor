@@ -1,0 +1,23 @@
+[Unit]
+Description=VortexCursor - Infinite Virtual Space Cursor Daemon
+Documentation=https://github.com/cSohaib/VortexCursor
+After=systemd-udevd.service local-fs.target
+Wants=systemd-udevd.service
+
+[Service]
+Type=simple
+ExecStartPre=-/sbin/modprobe uinput
+ExecStart=/usr/local/bin/vortexcursor --config /etc/vortexcursor/vortexcursor.conf
+ExecReload=/bin/kill -HUP $MAINPID
+Restart=on-failure
+RestartSec=2
+
+# Hardening (keeps access to /dev/input and /dev/uinput)
+ProtectSystem=strict
+ProtectHome=read-only
+PrivateTmp=true
+NoNewPrivileges=true
+CapabilityBoundingSet=CAP_SYS_MODULE CAP_DAC_OVERRIDE
+
+[Install]
+WantedBy=multi-user.target
