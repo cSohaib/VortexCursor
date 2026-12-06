@@ -118,6 +118,7 @@
 #define KEY_PAUSE      119
 #define KEY_LEFTMETA   125
 #define KEY_RIGHTMETA  126
+#define KEY_COMPOSE    127
 #define KEY_MENU       139
 #define KEY_F13        183
 #define KEY_F14        184

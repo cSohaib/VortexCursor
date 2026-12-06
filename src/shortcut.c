@@ -153,8 +153,14 @@ int vortex_shortcut_parse(const char *spec, vortex_shortcut_t *out,
     }
     for (size_t i = 0; i < out->key_count; i++) {
         const char *kname = vortex_key_to_name(out->keys[i]);
+        char fallback[24];
+        if (!kname) {
+            snprintf(fallback, sizeof(fallback), "CODE_%u",
+                     (unsigned)out->keys[i]);
+            kname = fallback;
+        }
         int written = snprintf(label + pos, sizeof(label) - pos, "%s%s",
-                               pos > 0 ? "+" : "", kname ? kname : "?");
+                               pos > 0 ? "+" : "", kname);
         if (written > 0 && (size_t)written < sizeof(label) - pos) {
             pos += (size_t)written;
         }

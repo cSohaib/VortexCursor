@@ -111,8 +111,9 @@ sudo systemctl reload vortexcursor
 
 - **Modifiers** (automatically match either left or right side): `CTRL`, `ALT`, `SHIFT`, `SUPER` (aliases: `META`, `WIN`)
 - **Specific modifiers**: `LEFTCTRL`, `RIGHTCTRL`, `LEFTALT`, `RIGHTALT`, `LEFTSHIFT`, `RIGHTSHIFT`, `LEFTMETA`, `RIGHTMETA`
-- **Keys**: `A`–`Z`, `0`–`9`, `F1`–`F24`, `HOME`, `END`, `INSERT`, `DELETE`, `PAGEUP`, `PAGEDOWN`, `ESC`, `SPACE`, `ENTER`, `TAB`, `BACKSPACE`, `UP`/`DOWN`/`LEFT`/`RIGHT`, `KP0`–`KP9`, etc. (case-insensitive, optional `KEY_` prefix)
+- **Keys**: `A`–`Z`, `0`–`9`, `F1`–`F24`, `HOME`, `END`, `INSERT`, `DELETE`, `PAGEUP`, `PAGEDOWN`, `ESC`, `SPACE`, `ENTER`, `TAB`, `BACKSPACE`, `COMPOSE` (Context Menu key), `UP`/`DOWN`/`LEFT`/`RIGHT`, `KP0`–`KP9`, etc. (case-insensitive, optional `KEY_` prefix)
 - **Mouse buttons**: `BTN_LEFT`, `BTN_RIGHT`, `BTN_MIDDLE`, `BTN_SIDE`, `BTN_EXTRA`, `BTN_FORWARD`, `BTN_BACK`
+- **Raw keycodes**: Any Linux `EV_KEY` code via `CODE_<number>` (e.g., `CODE_127`, `CTRL+CODE_240`) or a bare multi-digit code (e.g., `127`)
 
 ---
 

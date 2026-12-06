@@ -163,6 +163,24 @@ static void test_shortcut_parsing_and_matching(void) {
                   0);
     ASSERT_TRUE(strcmp(sc.label, "SHIFT+SUPER+HOME") == 0);
 
+    /* KEY_COMPOSE (127) and raw numeric codes (CODE_*, bare >= 10) */
+    ASSERT_EQ_INT(vortex_shortcut_parse("COMPOSE", &sc, err, sizeof(err)), 0);
+    ASSERT_EQ_INT(sc.keys[0], KEY_COMPOSE);
+    ASSERT_TRUE(strcmp(sc.label, "COMPOSE") == 0);
+
+    ASSERT_EQ_INT(vortex_shortcut_parse("127", &sc, err, sizeof(err)), 0);
+    ASSERT_EQ_INT(sc.keys[0], 127);
+
+    ASSERT_EQ_INT(vortex_shortcut_parse("CTRL+CODE_240", &sc, err, sizeof(err)),
+                  0);
+    ASSERT_EQ_INT(sc.modifiers, VORTEX_MOD_CTRL);
+    ASSERT_EQ_INT(sc.keys[0], 240);
+    ASSERT_TRUE(strcmp(sc.label, "CTRL+CODE_240") == 0);
+
+    /* Digit key '1' must still map to KEY_1 (code 2), not raw code 1 */
+    ASSERT_EQ_INT(vortex_shortcut_parse("CTRL+1", &sc, err, sizeof(err)), 0);
+    ASSERT_EQ_INT(sc.keys[0], KEY_1);
+
     /* Invalid shortcut must fail */
     ASSERT_EQ_INT(vortex_shortcut_parse("CTRL+NOT_A_KEY", &sc, err, sizeof(err)),
                   -1);

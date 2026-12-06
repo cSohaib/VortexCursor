@@ -113,9 +113,14 @@ static int run_show_keys(void) {
                    (ssize_t)sizeof(ev)) {
                 if (ev.type == EV_KEY && ev.value == 1) {
                     const char *name = vortex_key_to_name(ev.code);
-                    printf("  code=%-4u  name=%s  (device: %s)\n",
-                           ev.code, name ? name : "<unmapped>",
-                           mgr.devices[i].name);
+                    char fallback[24];
+                    if (!name) {
+                        snprintf(fallback, sizeof(fallback), "CODE_%u",
+                                 (unsigned)ev.code);
+                        name = fallback;
+                    }
+                    printf("  code=%-4u  name=%-12s  (device: %s)\n",
+                           ev.code, name, mgr.devices[i].name);
                     fflush(stdout);
                 }
             }

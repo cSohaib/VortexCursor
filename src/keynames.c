@@ -2,6 +2,8 @@
 #include "vortex.h"
 
 #include <ctype.h>
+#include <errno.h>
+#include <stdlib.h>
 #include <string.h>
 #include <strings.h>
 
@@ -49,7 +51,8 @@ static const key_entry_t k_key_table[] = {
     {"LEFT", KEY_LEFT},             {"RIGHT", KEY_RIGHT},
     {"SYSRQ", KEY_SYSRQ},           {"PRINTSCREEN", KEY_SYSRQ},
     {"SCROLLLOCK", KEY_SCROLLLOCK}, {"PAUSE", KEY_PAUSE},
-    {"NUMLOCK", KEY_NUMLOCK},       {"MENU", KEY_MENU},
+    {"NUMLOCK", KEY_NUMLOCK},       {"COMPOSE", KEY_COMPOSE},
+    {"MENU", KEY_MENU},
 
     /* Punctuation */
     {"MINUS", KEY_MINUS},           {"EQUAL", KEY_EQUAL},
@@ -100,6 +103,29 @@ int vortex_key_from_name(const char *name) {
     for (size_t i = 0; i < n; i++) {
         if (str_eq_ci(lookup, k_key_table[i].name)) {
             return (int)k_key_table[i].code;
+        }
+    }
+
+    /* Support raw Linux EV_KEY codes: "CODE_127", "KEYCODE_127", or bare >= 10 */
+    const char *num_str = NULL;
+    bool explicit_prefix = false;
+    if (strncasecmp(name, "CODE_", 5) == 0) {
+        num_str = name + 5;
+        explicit_prefix = true;
+    } else if (strncasecmp(name, "KEYCODE_", 8) == 0) {
+        num_str = name + 8;
+        explicit_prefix = true;
+    } else if (isdigit((unsigned char)name[0])) {
+        num_str = name;
+    }
+
+    if (num_str && *num_str != '\0') {
+        char *end = NULL;
+        errno = 0;
+        long val = strtol(num_str, &end, 10);
+        if (errno == 0 && end != num_str && *end == '\0' &&
+            val >= (explicit_prefix ? 1 : 10) && val <= KEY_MAX) {
+            return (int)val;
         }
     }
 
